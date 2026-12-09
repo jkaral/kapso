@@ -26,9 +26,14 @@
   <a href="https://github.com/leeroo-ai/kapso"><img src="https://img.shields.io/github/commit-activity/m/leeroo-ai/kapso" alt="GitHub commit activity"></a>
   <a href="https://www.ycombinator.com/companies/leeroo"><img src="https://img.shields.io/badge/Y%20Combinator-P25-orange?logo=ycombinator&logoColor=white" alt="Y Combinator P25"></a>
 </p>
+<h1>Read for context...</h1>
+I'm Yianni Karakoulas, a computer science student at the University of Toronto. My work on Kapso started with a question about its leakage scan: what happens when the same patient ends up in both training and test data? A model can then score well by recognising the patient, and the number looks like progress.
 
+The scan, which checks the code that Kapso's agents write, did not flag a split like that on general prediction tasks. I added an ungrouped-split rule that catches the common scikit-learn splitters and bare fold counts such as cv=5 or nfold=5. It is a warning and does not block the run, because a random split is fine when no unit repeats. I also updated the scan's docs and tests. This was merged as pull request #241.
+
+I then wrote a pathology example to show what the mistake costs. On its synthetic data, the same model scored 0.995 AUROC when validated on shuffled tiles and 0.893 when validated by patient. The data is generated from a seed, so it supports no clinical claim.
 <p align="center">
-  If you like this project, please support us by giving it a star ⭐
+  If you like this project, please support me by giving it a star ⭐
 </p>
 
 <p align="center">
